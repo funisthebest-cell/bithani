@@ -199,7 +199,8 @@ def generate_content(topic, client):
         messages=[{"role": "user", "content": prompt}]
     )
 
-    raw = msg.content[0].text.strip()
+    # ThinkingBlock 등 text 속성 없는 블록 건너뛰고 첫 번째 텍스트 블록 추출
+    raw = next(b.text for b in msg.content if hasattr(b, "text")).strip()
     # 마크다운 코드블록 제거
     raw = re.sub(r'^```(?:json)?\s*', '', raw, flags=re.MULTILINE)
     raw = re.sub(r'```\s*$', '', raw, flags=re.MULTILINE)
